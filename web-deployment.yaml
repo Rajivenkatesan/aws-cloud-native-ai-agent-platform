@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ai-agent-web, namespace: ai-agent}
+spec:
+ replicas: 2
+ selector: {matchLabels: {app: ai-agent-web}}
+ template:
+  metadata: {labels: {app: ai-agent-web}}
+  spec:
+   containers:
+   - name: web
+     image: REPLACE_WITH_WEB_ECR_URI:latest
+     ports: [{containerPort: 80}]
